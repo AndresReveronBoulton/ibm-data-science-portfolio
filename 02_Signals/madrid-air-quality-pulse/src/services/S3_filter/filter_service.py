@@ -13,8 +13,8 @@ def count_gaps(df_long, magnitude="8"):
     is_gap = gas["valid"] == "N"
     out = is_gap.groupby(gas["ESTACION"]).agg(["sum", "count"])
     out.columns = ["huecos", "horas"]
-    out["pct"] = (out["huecos"] / out["horas"] * 100).round(1)
-    return out.sort_values("pct")
+    out["pct"] = out["huecos"] / out["horas"] * 100
+    return out.sort_values("pct").round({"pct": 2})
 
 
 def filter_valid(df_long, station, magnitude="8"):
